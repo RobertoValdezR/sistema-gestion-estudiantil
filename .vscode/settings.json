@@ -1,0 +1,21 @@
+{
+  // El proyecto se compila y se ejecuta con el JDK 21 instalado (no con el Java que trae la extensión)
+  "java.configuration.runtimes": [
+    {
+      "name": "JavaSE-21",
+      "path": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot",
+      "default": true
+    }
+  ],
+  // La terminal de VS Code usa siempre el JDK 21 (aunque Windows tenga Java 8 en el PATH)
+  "terminal.integrated.env.windows": {
+    "JAVA_HOME": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot",
+    "PATH": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\\bin;${env:PATH}"
+  },
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "java.compile.nullAnalysis.mode": "disabled",
+  "files.exclude": {
+    "**/target": true,
+    "logs": true
+  }
+}

@@ -1,0 +1,47 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: auth-service
+  # Datos de conexión (archivo fuera del código, no se sube a Git)
+  config:
+    import: "optional:file:./config/db-local.properties,optional:file:../config/db-local.properties"
+  datasource:
+    url: ${db.url}
+    username: ${db.usuario}
+    password: ${db.clave}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+    registry-fetch-interval-seconds: 5
+  instance:
+    hostname: localhost
+    lease-renewal-interval-in-seconds: 5
+
+sge:
+  jwt:
+    secreto: ${JWT_SECRETO:SGE-clave-de-desarrollo-para-firmar-tokens-2026-cambiar-en-produccion}
+    horas-validez: 8
+  # Usuarios de PRUEBA que se crean al arrancar (solo para la demostración)
+  usuarios-demo:
+    - usuario: admin
+      clave: Admin2026!
+      nombre: Administrador de Registro
+      rol: ADMIN
+    - usuario: caja
+      clave: Caja2026!
+      nombre: Cajero Principal
+      rol: CAJERO
+    - usuario: "20260001"
+      clave: Estudiante2026!
+      nombre: Ana Martínez
+      rol: ESTUDIANTE
+      estudiante-id: 1
+    - usuario: "20260002"
+      clave: Estudiante2026!
+      nombre: Luis Gómez
+      rol: ESTUDIANTE
+      estudiante-id: 2

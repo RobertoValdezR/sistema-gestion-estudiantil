@@ -1,0 +1,5 @@
+# Copie este archivo como "db-local.properties" (en esta misma carpeta) y ponga su clave.
+# El archivo real NO se sube a Git (está en .gitignore).
+db.url=jdbc:sqlserver://localhost:1433;databaseName=SistemaEstudiantil;encrypt=true;trustServerCertificate=true
+db.usuario=sge_app
+db.clave=CambieEstaClave_2026!

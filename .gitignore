@@ -1,0 +1,6 @@
+﻿config/db-local.properties
+target/
+.idea/
+*.iml
+.env
+logs/

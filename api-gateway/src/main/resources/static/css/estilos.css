@@ -1,0 +1,60 @@
+/* Estilos del Sistema de Gestión Estudiantil (sobre Bootstrap 5) */
+:root {
+  --sge-azul: #194078;
+  --sge-azul-claro: #e8eef7;
+  --sge-fondo: #f4f6fa;
+}
+
+body { background: var(--sge-fondo); }
+
+.bg-sge { background: var(--sge-azul) !important; }
+.text-sge { color: var(--sge-azul) !important; }
+.btn-sge { background: var(--sge-azul); color: #fff; }
+.btn-sge:hover { background: #123160; color: #fff; }
+
+/* ---------- Login / inscripción ---------- */
+.portada {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #194078 0%, #2b5ea8 60%, #3d7bd1 100%);
+}
+.tarjeta-login { max-width: 420px; width: 100%; }
+
+/* ---------- Layout principal ---------- */
+.sidebar {
+  width: 250px; min-height: calc(100vh - 56px); background: #fff;
+  border-right: 1px solid #e3e7ee;
+}
+.sidebar .nav-link { color: #3a4556; border-radius: 8px; margin: 2px 8px; padding: 10px 14px; }
+.sidebar .nav-link:hover { background: var(--sge-azul-claro); }
+.sidebar .nav-link.active { background: var(--sge-azul); color: #fff; }
+.sidebar .nav-link i { margin-right: 10px; }
+
+@media (max-width: 767px) {
+  .layout { flex-direction: column; }
+  .sidebar { width: 100%; min-height: auto; border-right: 0; border-bottom: 1px solid #e3e7ee; }
+  .sidebar .nav { flex-direction: row !important; flex-wrap: nowrap; overflow-x: auto; }
+  .sidebar .nav-link { white-space: nowrap; }
+  main { padding: 16px !important; }
+}
+
+.card { border: 0; box-shadow: 0 1px 3px rgba(20, 40, 80, .08); border-radius: 12px; }
+.indicador .valor { font-size: 1.6rem; font-weight: 700; }
+.indicador i { font-size: 1.8rem; opacity: .85; }
+.table thead th { font-size: .82rem; text-transform: uppercase; letter-spacing: .03em; color: #5b6576; }
+.tabla-scroll { overflow-x: auto; }
+
+/* ---------- Mapa ---------- */
+.mapa { height: 520px; border-radius: 12px; z-index: 0; }
+.mapa-chico { height: 300px; border-radius: 12px; z-index: 0; }
+
+/* ---------- Chat IA ---------- */
+.chat { height: 460px; overflow-y: auto; background: #f8fafd; border-radius: 12px; padding: 16px; }
+.burbuja { max-width: 80%; padding: 10px 14px; border-radius: 14px; margin-bottom: 10px; line-height: 1.45; }
+.burbuja.yo { background: var(--sge-azul); color: #fff; margin-left: auto; border-bottom-right-radius: 4px; }
+.burbuja.bot { background: #fff; border: 1px solid #e3e7ee; border-bottom-left-radius: 4px; }
+.burbuja .fuente { font-size: .72rem; opacity: .7; display: block; margin-top: 6px; }
+.sugerencia { cursor: pointer; }
+.escribiendo span { animation: parpadeo 1.2s infinite; font-size: 1.4rem; line-height: 1; }
+.escribiendo span:nth-child(2) { animation-delay: .2s; }
+.escribiendo span:nth-child(3) { animation-delay: .4s; }
+@keyframes parpadeo { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }

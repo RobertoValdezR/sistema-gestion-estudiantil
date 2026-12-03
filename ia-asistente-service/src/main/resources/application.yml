@@ -1,0 +1,40 @@
+server:
+  port: 8087
+
+spring:
+  application:
+    name: ia-asistente-service
+  config:
+    import: "optional:file:./config/db-local.properties,optional:file:../config/db-local.properties"
+  datasource:
+    url: ${db.url}
+    username: ${db.usuario}
+    password: ${db.clave}
+  cloud:
+    openfeign:
+      client:
+        config:
+          default:
+            connect-timeout: 3000
+            read-timeout: 5000
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+    registry-fetch-interval-seconds: 5
+  instance:
+    hostname: localhost
+    lease-renewal-interval-in-seconds: 5
+
+# Inteligencia Artificial
+#  - Las claves se leen de VARIABLES DE ENTORNO (NUNCA escribirlas aquí).
+#  - Prioridad: GEMINI_API_KEY (Google) -> ANTHROPIC_API_KEY (Claude) -> base de conocimiento.
+ia:
+  gemini:
+    api-key: ${GEMINI_API_KEY:}
+    # Se prueban en orden: si un modelo está saturado (503/429), no existe (404) o tarda demasiado, se usa el siguiente.
+    # Los "lite" van primero porque responden en ~1 s y casi nunca están saturados.
+    modelos: gemini-3.5-flash-lite, gemini-flash-lite-latest, gemini-flash-latest, gemini-3.1-flash-lite
+  api-key: ${ANTHROPIC_API_KEY:}
+  modelo: claude-opus-5-5

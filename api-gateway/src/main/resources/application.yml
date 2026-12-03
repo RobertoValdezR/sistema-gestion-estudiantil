@@ -1,0 +1,48 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      # lb://nombre-servicio  = buscar el servicio en Eureka (load balancer)
+      routes:
+        - id: auth
+          uri: lb://auth-service
+          predicates: [ "Path=/api/auth/**" ]
+        - id: estudiantes
+          uri: lb://estudiante-service
+          predicates: [ "Path=/api/estudiantes/**,/api/inscripciones/**,/api/estudiantes,/api/inscripciones" ]
+        - id: academico
+          uri: lb://academico-service
+          predicates: [ "Path=/api/academico/**" ]
+        - id: facturacion
+          uri: lb://facturacion-service
+          predicates: [ "Path=/api/facturacion/**" ]
+        - id: notas
+          uri: lb://notas-service
+          predicates: [ "Path=/api/notas/**,/api/notas" ]
+        - id: anuncios
+          uri: lb://anuncios-service
+          predicates: [ "Path=/api/anuncios/**,/api/anuncios" ]
+        - id: ia
+          uri: lb://ia-asistente-service
+          predicates: [ "Path=/api/ia/**" ]
+          metadata:
+            response-timeout: 90000      # la IA puede tardar unos segundos en responder
+            connect-timeout: 5000
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+    registry-fetch-interval-seconds: 5
+  instance:
+    hostname: localhost
+    lease-renewal-interval-in-seconds: 5
+
+# Clave para firmar/validar los JWT (la misma en auth-service). En producción va en una variable de entorno.
+sge:
+  jwt:
+    secreto: ${JWT_SECRETO:SGE-clave-de-desarrollo-para-firmar-tokens-2026-cambiar-en-produccion}
