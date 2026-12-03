@@ -2,6 +2,10 @@
 
 Sistema web que cubre el ciclo completo del estudiante: **inscripción → factura → pago → recibo PDF → selección de materias → notas**, con **geolocalización de recintos y aulas** y un **asistente de Inteligencia Artificial** que responde preguntas institucionales.
 
+## 🎬 Video de demostración
+
+**[Ver el video del sistema funcionando (Google Drive)](https://drive.google.com/file/d/1F6XB0sHa3TF60O-6FYEXDf3-xdQOz5sm/view?usp=sharing)** (9 minutos): arranque de los microservicios, estructura del código, base de datos en SQL Server, inscripción con mapa, aprobación, cobro en caja con recibo PDF y la vista del estudiante.
+
 | Requisito del proyecto | Cómo se cumple |
 |---|---|
 | Lenguaje Java | Java 17+ (probado con JDK 21) |
